@@ -1,0 +1,7 @@
+/* Только для редактора блоков. */
+.bambika-ssr { pointer-events: none; }
+.editor-styles-wrapper .hero,
+.editor-styles-wrapper .page-hero { padding-top: clamp(40px, 6vw, 88px); }
+.editor-styles-wrapper .proof { margin-top: -64px; }
+/* В редакторе карточки-ссылки не должны перехватывать клики по тексту */
+.editor-styles-wrapper :is(.proof-card__link, .path-card__cta, .decision__cta, .help-card__cta, .evidence-item__link, .case-card__more) > a::before { display: none; }

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bambika/lead-form",
+  "title": "Форма заявки",
+  "category": "theme",
+  "icon": "feedback",
+  "description": "Заявка на презентацию: город, способ связи, телефон, согласие. Заявки сохраняются в разделе «Заявки» и приходят на почту.",
+  "keywords": ["форма", "заявка", "lead"],
+  "textdomain": "bambika",
+  "attributes": {
+    "source": { "type": "string", "default": "" },
+    "buttonText": { "type": "string", "default": "Получить презентацию" },
+    "successTitle": { "type": "string", "default": "Заявка отправлена" },
+    "successText": { "type": "string", "default": "Менеджер свяжется с вами в рабочее время и пришлет презентацию франшизы." }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
+  "editorScript": "file:./editor.js",
+  "render": "file:./render.php"
+}

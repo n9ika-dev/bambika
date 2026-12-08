@@ -1,0 +1,12 @@
+/*
+Theme Name: Bambika-Club
+Theme URI: https://bambika-fr.ru/
+Description: Тема сайта франшизы Bambika-Club. Контент страниц собирается из блоков Gutenberg и паттернов темы; шапка и подвал управляются через меню и «Настроить → Контакты Bambika».
+Version: 1.4.3
+Requires at least: 6.6
+Tested up to: 6.9
+Requires PHP: 7.4
+Text Domain: bambika
+*/
+
+/* Стили темы — в assets/css/main.css (общая верстка) и assets/css/wp.css (адаптация под разметку блоков). */

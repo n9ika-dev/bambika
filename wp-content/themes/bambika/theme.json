@@ -1,0 +1,84 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": false,
+    "useRootPaddingAwareAlignments": false,
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "defaultDuotone": false,
+      "custom": false,
+      "customGradient": false,
+      "palette": [
+        { "slug": "bambika-purple", "name": "Бамбика — фиолетовый", "color": "#703090" },
+        { "slug": "bambika-gold", "name": "Бамбика — золотой", "color": "#FAB220" },
+        { "slug": "bambika-cream", "name": "Бамбика — кремовый", "color": "#FEF1D9" },
+        { "slug": "bambika-pink", "name": "Бамбика — светло-розовый", "color": "#FFE8FC" },
+        { "slug": "bambika-lilac", "name": "Бамбика — сиреневый", "color": "#9D65B9" },
+        { "slug": "bambika-lilac-muted", "name": "Бамбика — приглушенный сиреневый", "color": "#A877B2" },
+        { "slug": "bambika-lilac-light", "name": "Бамбика — светло-сиреневый", "color": "#F1EBF4" },
+        { "slug": "bambika-coral", "name": "Бамбика — коралловый", "color": "#FA8669" },
+        { "slug": "bambika-white", "name": "Бамбика — белый", "color": "#FFFFFF" }
+      ]
+    },
+    "typography": {
+      "customFontSize": false,
+      "defaultFontSizes": false,
+      "dropCap": false,
+      "fontFamilies": [
+        { "slug": "montserrat", "name": "Montserrat", "fontFamily": "Montserrat, Arial, sans-serif" },
+        { "slug": "montserrat-alternates", "name": "Montserrat Alternates", "fontFamily": "'Montserrat Alternates', Arial, sans-serif" }
+      ],
+      "fontSizes": [
+        { "slug": "small", "name": "Мелкий", "size": "14px" },
+        { "slug": "body", "name": "Основной", "size": "16px" },
+        { "slug": "lead", "name": "Лид", "size": "clamp(1rem, 0.95rem + 0.3vw, 1.1875rem)" },
+        { "slug": "card-title", "name": "Заголовок карточки", "size": "clamp(1.1875rem, 1rem + 0.6vw, 1.5rem)" },
+        { "slug": "section-title", "name": "Заголовок секции", "size": "clamp(1.625rem, 1.2rem + 1.9vw, 2.75rem)" },
+        { "slug": "hero-title", "name": "Заголовок первого экрана", "size": "clamp(2rem, 1.25rem + 3.2vw, 3.5rem)" }
+      ]
+    },
+    "spacing": {
+      "blockGap": null,
+      "margin": false,
+      "padding": false,
+      "units": ["px", "rem", "%", "vw"]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var:preset|color|bambika-white",
+      "text": "var:preset|color|bambika-purple"
+    },
+    "typography": {
+      "fontFamily": "var:preset|font-family|montserrat",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "lineHeight": "1.55"
+    },
+    "elements": {
+      "heading": {
+        "color": { "text": "var:preset|color|bambika-purple" },
+        "typography": {
+          "fontFamily": "var:preset|font-family|montserrat-alternates",
+          "fontWeight": "700",
+          "lineHeight": "1.1"
+        }
+      },
+      "button": {
+        "border": { "radius": "100px" },
+        "color": {
+          "background": "var:preset|color|bambika-purple",
+          "text": "var:preset|color|bambika-white"
+        },
+        "typography": {
+          "fontFamily": "var:preset|font-family|montserrat",
+          "fontSize": "16px",
+          "fontWeight": "600",
+          "lineHeight": "1.3"
+        }
+      }
+    }
+  }
+}

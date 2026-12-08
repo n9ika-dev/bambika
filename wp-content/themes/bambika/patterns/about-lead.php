@@ -1,0 +1,36 @@
+<?php
+/**
+ * Title: О бренде — следующий шаг и заявка
+ * Slug: bambika/about-lead
+ * Categories: bambika-about
+ * Description: Призыв прототипа «Хотите разобраться в сотрудничестве?» со ссылкой на условия и форма заявки (якорь #lead). Метка источника — about.
+ * Viewport Width: 1400
+ */
+?>
+<!-- wp:group {"tagName":"section","className":"lead"} -->
+<section class="wp-block-group lead" id="lead"><!-- wp:group {"className":"wrap"} -->
+<div class="wp-block-group wrap"><!-- wp:group {"className":"lead__panel"} -->
+<div class="wp-block-group lead__panel"><!-- wp:group {"className":"lead__intro"} -->
+<div class="wp-block-group lead__intro"><!-- wp:heading {"className":"h2"} -->
+<h2 class="wp-block-heading h2"><span class="accent-gold">Хотите разобраться</span> в&nbsp;сотрудничестве?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"lead__text"} -->
+<p class="lead__text">Начните с&nbsp;условий и&nbsp;состава поддержки. Или оставьте контакт: менеджер расскажет о&nbsp;франшизе и&nbsp;проверит, свободен&nbsp;ли ваш город.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="<?php echo bambika_url( '/franchise/conditions/' ); ?>">Посмотреть условия</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"lead__small"} -->
+<p class="lead__small">Без обязательной подписки на&nbsp;рассылку.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"lead__card"} -->
+<div class="wp-block-group lead__card"><!-- wp:bambika/lead-form {"source":"about","successText":"Менеджер свяжется с вами в рабочее время и пришлет материалы о франшизе."} /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></section>
+<!-- /wp:group -->

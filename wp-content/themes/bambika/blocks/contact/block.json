@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bambika/contact",
+  "title": "Контакт из настроек",
+  "category": "theme",
+  "icon": "phone",
+  "description": "Телефон, WhatsApp, Telegram, почта, часы работы или адрес из «Настроить → Контакты Bambika». Одно значение на весь сайт: поменяли в настройках — поменялось на всех страницах и в разметке.",
+  "keywords": ["телефон", "контакты", "почта", "whatsapp", "telegram"],
+  "textdomain": "bambika",
+  "attributes": {
+    "kind": { "type": "string", "default": "phone", "enum": ["phone", "whatsapp", "telegram", "email", "pd_email", "hours", "address"] },
+    "text": { "type": "string", "default": "" }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
+  "editorScript": "file:./editor.js",
+  "render": "file:./render.php"
+}

@@ -1,0 +1,548 @@
+/* ==========================================================================
+   Bambika-Club — блог: список статей и статья (прототип v3, part-2, стр. 1–2).
+   Токены — :root в main.css (палитра, шрифты, радиусы 20 / 30 / 50 / 100px, тени).
+   Шаблоны: home.php, archive.php, single.php, template-parts/blog-card.php.
+   ========================================================================== */
+
+:root { --i-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* ---------- Первый экран списка ---------- */
+.blog-hero { padding-bottom: clamp(48px, 6vw, 88px); }
+.blog-hero__wrap { position: relative; }
+.blog-hero__title { max-width: 14ch; }
+.blog-hero__lead { max-width: 34rem; }
+.blog-hero::after {
+  content: "";
+  position: absolute;
+  right: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+  bottom: clamp(28px, 4vw, 56px);
+  width: clamp(120px, 16vw, 220px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  background:
+    var(--petal-gold) right top / 62% auto no-repeat,
+    var(--petal-lilac) left bottom / 44% auto no-repeat,
+    radial-gradient(circle closest-side, var(--pink) 96%, transparent) 8% 18% / 22px 22px no-repeat;
+}
+
+/* ---------- Сетка карточек ---------- */
+.blog-list { padding-top: clamp(40px, 5vw, 72px); padding-bottom: clamp(48px, 6vw, 88px); }
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 32px) var(--gap);
+}
+.post-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.post-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+  transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
+}
+.post-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+.post-card:focus-within { outline: 3px solid var(--gold); outline-offset: 3px; }
+.post-card__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--lilac-light); }
+.post-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease-out); }
+.post-card:hover .post-card__media img { transform: scale(1.04); }
+.post-card__placeholder { position: absolute; inset: 0; background: var(--petal-gold) 50% 50% / 30% auto no-repeat, var(--cream); }
+.post-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(20px, 2.2vw, 28px) clamp(20px, 2.2vw, 28px) clamp(22px, 2.4vw, 30px);
+}
+.post-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; font-size: .8125rem; font-weight: 600; line-height: 1.2; }
+.post-card__rubric { display: inline-flex; align-items: center; min-height: 30px; padding: 6px 14px; border-radius: var(--r-pill); background: var(--lilac-light); color: var(--purple); }
+.post-card__time { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); }
+.post-card__time::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+.post-card__title {
+  margin: 4px 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.1875rem, 1.05rem + .45vw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+  color: var(--purple);
+}
+.post-card__link { color: inherit; text-decoration: none; }
+.post-card__link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.post-card__link:focus-visible { outline: none; }
+.post-card__excerpt { margin: 0; font-size: .9375rem; line-height: 1.6; color: var(--text-muted); }
+.post-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: .9375rem;
+  font-weight: 700;
+  color: var(--purple);
+}
+.post-card__cta .icon { width: 20px; height: 20px; transition: transform 260ms var(--ease-out); }
+.post-card:hover .post-card__cta .icon { transform: translateX(4px); }
+
+/* Карточка-строка («Продолжить по теме») */
+.post-card--row { display: grid; grid-template-columns: minmax(150px, .8fr) minmax(0, 1.2fr); }
+.post-card--row .post-card__media { aspect-ratio: auto; min-height: 220px; }
+.post-card--row .post-card__media img { position: absolute; inset: 0; }
+.post-card--row .post-card__body { justify-content: center; }
+
+/* ---------- Нумерация страниц ---------- */
+.blog-pagination { margin-top: clamp(36px, 4vw, 56px); }
+.blog-pagination .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.blog-pagination .page-numbers {
+  display: inline-grid;
+  place-items: center;
+  min-width: 48px;
+  height: 48px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--purple) 18%, transparent);
+  color: var(--purple);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--dur) ease;
+}
+.blog-pagination a.page-numbers:hover { background: var(--lilac-light); }
+.blog-pagination .page-numbers.current { background: var(--purple); color: var(--white); box-shadow: none; }
+.blog-pagination .prev, .blog-pagination .next { position: relative; }
+.blog-pagination .prev::before, .blog-pagination .next::before {
+  content: "";
+  width: 20px; height: 20px;
+  background: currentColor;
+  -webkit-mask: var(--i-arrow) center / contain no-repeat;
+  mask: var(--i-arrow) center / contain no-repeat;
+}
+.blog-pagination .prev::before { transform: scaleX(-1); }
+.blog-empty { font-size: 1.125rem; color: var(--text-muted); }
+
+/* ---------- Плашка «От чтения к своему проекту» (содержимое страницы «Блог») ---------- */
+.blog-after { padding-bottom: var(--section-y); }
+.blog-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px clamp(24px, 4vw, 64px);
+  padding: clamp(32px, 5vw, 64px) clamp(24px, 5vw, 72px);
+  border-radius: var(--r-section);
+  background: var(--purple);
+  color: var(--white);
+}
+.blog-cta::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -40px; top: -56px;
+  width: clamp(140px, 18vw, 240px);
+  aspect-ratio: 1;
+  background: var(--petal-gold) center / contain no-repeat;
+  opacity: .9;
+  transform: rotate(18deg);
+  pointer-events: none;
+}
+.blog-cta h2 { grid-column: 1; margin: 0; font-family: var(--font-heading); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.375rem); line-height: 1.2; color: var(--white); text-wrap: balance; }
+.blog-cta p { grid-column: 1; margin: 0; font-size: var(--fs-lead); color: color-mix(in srgb, var(--white) 88%, var(--purple)); }
+.blog-cta .wp-block-buttons { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.blog-cta .wp-block-button.is-style-arrow .wp-block-button__link,
+.blog-cta .wp-block-button.is-style-arrow .wp-block-button__link:hover { color: var(--white); }
+.blog-cta .wp-block-button.is-style-gold .wp-block-button__link:focus-visible,
+.blog-cta a:focus-visible { outline-color: var(--white); }
+
+/* ==========================================================================
+   Статья
+   ========================================================================== */
+
+.article-hero { padding-bottom: clamp(48px, 6vw, 80px); }
+.article-hero--cover { padding-bottom: calc(clamp(48px, 6vw, 80px) + clamp(64px, 9vw, 140px)); }
+.article-hero__title {
+  max-width: 22ch;
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: clamp(20px, 2.6vw, 32px); }
+.article-meta__author { display: flex; align-items: center; gap: 12px; margin: 0; line-height: 1.3; }
+.article-meta__author img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--white); }
+.article-meta__author > span { display: grid; }
+.article-meta__label { font-size: .8125rem; color: var(--text-muted); }
+.article-meta__author a, .article-meta__author strong { font-weight: 700; color: var(--purple); }
+.article-meta__author a { text-decoration: underline; text-decoration-color: rgba(112, 48, 144, .3); text-underline-offset: 3px; }
+.article-meta__author a:hover { text-decoration-color: currentColor; }
+.article-meta__facts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 0; padding: 0; list-style: none; font-size: .9375rem; color: var(--text-muted); }
+.article-meta__facts li { display: inline-flex; align-items: center; gap: 6px; }
+.article-meta__facts li + li:not(.article-meta__rubric)::before { content: ""; width: 4px; height: 4px; margin-right: 12px; border-radius: 50%; background: var(--lilac-muted); }
+.article-meta__facts .article-meta__rubric + li::before { display: none; }
+.article-meta__rubric { min-height: 32px; padding: 6px 14px; border-radius: var(--r-pill); background: var(--white); font-size: .8125rem; font-weight: 700; color: var(--purple); }
+
+/* Обложка наезжает на нижний край первого экрана */
+.article-cover { position: relative; z-index: 1; }
+/* #main figure { margin: 0 } в wp.css сильнее класса — поэтому через #main */
+#main .article-cover { margin: calc(-1 * clamp(64px, 9vw, 140px)) auto 0; }
+#main :is(:is(.article-body, .wp-block-post-content), .wp-block-post-content) > figure:not(:first-child) { margin-top: 1.6em; }
+.article-cover__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-panel);
+}
+.article-cover__caption { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: .875rem; color: var(--text-muted); }
+.article-cover__caption::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+
+/* Текст + закрепленная колонка справа */
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) minmax(260px, 300px);
+  justify-content: space-between;
+  gap: clamp(40px, 6vw, 88px);
+  padding-top: clamp(40px, 5vw, 64px);
+}
+.article-aside__sticky { position: sticky; top: calc(var(--header-top) + var(--header-h) + 44px); display: grid; gap: 20px; }
+
+/* ---------- Типографика текста статьи ----------
+   .wp-block-post-content — тот же текст в редакторе записей (blog.css подключается в редактор только для записей). */
+.article-body { min-width: 0; }
+:is(.article-body, .wp-block-post-content) { font-size: 1.125rem; line-height: 1.72; color: var(--text-soft); }
+:is(.article-body, .wp-block-post-content) ::selection, .article-hero ::selection { background: var(--gold); color: var(--purple); }
+:is(.article-body, .wp-block-post-content) > * { margin-block: 0; }
+:is(.article-body, .wp-block-post-content) > * + * { margin-top: 1.15em; }
+:is(.article-body, .wp-block-post-content) p { max-width: 68ch; }
+:is(.article-body, .wp-block-post-content) strong { font-weight: 700; color: var(--purple); }
+:is(.article-body, .wp-block-post-content) a:not(.wp-block-button__link) {
+  color: var(--purple);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--gold) 80%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--dur) ease;
+}
+:is(.article-body, .wp-block-post-content) a:not(.wp-block-button__link):hover { text-decoration-color: var(--purple); }
+:is(.article-body, .wp-block-post-content) h2 {
+  margin-top: 2.2em;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--purple);
+  text-wrap: balance;
+}
+:is(.article-body, .wp-block-post-content) h3 { margin-top: 1.8em; font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; line-height: 1.3; color: var(--purple); }
+:is(.article-body, .wp-block-post-content) h2 + *, :is(.article-body, .wp-block-post-content) h3 + * { margin-top: .65em; }
+:is(.article-body, .wp-block-post-content) :is(h2, h3)[id] { scroll-margin-top: calc(var(--header-top) + var(--header-h) + 24px); }
+
+:is(.article-body, .wp-block-post-content) .is-style-lead { font-size: clamp(1.1875rem, 1.1rem + .4vw, 1.375rem); line-height: 1.6; font-weight: 500; color: var(--purple); }
+:is(.article-body, .wp-block-post-content) .is-style-note { font-size: .9375rem; font-style: italic; color: var(--text-muted); }
+
+/* Списки: золотые точки; «Шаги» — номера в золотых кругах */
+:is(.article-body, .wp-block-post-content) ul:not([class*="is-style-"]):not(.article-nav__list) { padding: 0; list-style: none; }
+:is(.article-body, .wp-block-post-content) ul:not([class*="is-style-"]):not(.article-nav__list) > li { position: relative; padding-left: 30px; }
+:is(.article-body, .wp-block-post-content) ul:not([class*="is-style-"]):not(.article-nav__list) > li + li { margin-top: .55em; }
+:is(.article-body, .wp-block-post-content) ul:not([class*="is-style-"]):not(.article-nav__list) > li::before {
+  content: "";
+  position: absolute;
+  left: 6px; top: .62em;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+:is(.article-body, .wp-block-post-content) ol:not([class*="is-style-"]):not(.article-nav__list) { padding-left: 1.4em; }
+:is(.article-body, .wp-block-post-content) ol:not([class*="is-style-"]):not(.article-nav__list) > li::marker { font-weight: 700; color: var(--purple); }
+:is(.article-body, .wp-block-post-content) ol:not([class*="is-style-"]):not(.article-nav__list) > li + li { margin-top: .55em; }
+
+:is(.article-body, .wp-block-post-content) ol.is-style-steps { display: grid; gap: 12px; padding: 0; list-style: none; counter-reset: step; }
+:is(.article-body, .wp-block-post-content) ol.is-style-steps > li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 14px 20px 14px 76px;
+  border-radius: 22px;
+  background: var(--lilac-light);
+  counter-increment: step;
+  line-height: 1.5;
+}
+:is(.article-body, .wp-block-post-content) ol.is-style-steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 14px; top: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  margin-top: -22px;
+  border-radius: 50%;
+  background: var(--gold);
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--purple);
+}
+
+/* Цитата */
+:is(.article-body, .wp-block-post-content) .wp-block-quote {
+  position: relative;
+  margin-top: 1.8em;
+  margin-bottom: .6em;
+  padding: clamp(28px, 3.4vw, 40px) clamp(24px, 3.4vw, 44px) clamp(24px, 3vw, 34px) clamp(76px, 8vw, 104px);
+  border: 0;
+  border-radius: var(--r-card);
+  background: var(--pink);
+}
+:is(.article-body, .wp-block-post-content) .wp-block-quote::before {
+  content: "";
+  position: absolute;
+  left: clamp(22px, 2.6vw, 34px);
+  top: clamp(28px, 3.4vw, 40px);
+  width: clamp(36px, 4vw, 48px);
+  aspect-ratio: 1;
+  background: var(--gold);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M20 10C11 13 5 20 5 29c0 6 4 10 9 10s8-4 8-8-3-7-7-7h-1c1-5 4-8 8-10zm22 0c-9 3-15 10-15 19 0 6 4 10 9 10s8-4 8-8-3-7-7-7h-1c1-5 4-8 8-10z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M20 10C11 13 5 20 5 29c0 6 4 10 9 10s8-4 8-8-3-7-7-7h-1c1-5 4-8 8-10zm22 0c-9 3-15 10-15 19 0 6 4 10 9 10s8-4 8-8-3-7-7-7h-1c1-5 4-8 8-10z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:is(.article-body, .wp-block-post-content) .wp-block-quote p { max-width: none; margin: 0; font-family: var(--font-heading); font-size: clamp(1.1875rem, 1.05rem + .6vw, 1.5rem); font-weight: 600; line-height: 1.45; color: var(--purple); }
+:is(.article-body, .wp-block-post-content) .wp-block-quote cite { display: block; margin-top: 14px; font-size: .9375rem; font-style: normal; font-weight: 500; color: var(--text-muted); }
+
+/* Таблица: фиолетовая шапка, чередование строк, горизонтальная прокрутка на телефоне */
+:is(.article-body, .wp-block-post-content) .wp-block-table { margin-top: 1.6em; overflow: visible; }
+:is(.article-body, .wp-block-post-content) .wp-block-table table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--purple) 14%, transparent);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-overflow-scrolling: touch;
+}
+:is(.article-body, .wp-block-post-content) .wp-block-table thead, :is(.article-body, .wp-block-post-content) .wp-block-table tbody { display: table; width: 100%; min-width: 560px; table-layout: fixed; }
+:is(.article-body, .wp-block-post-content) .wp-block-table tbody { margin-top: 0; }
+:is(.article-body, .wp-block-post-content) .wp-block-table th, :is(.article-body, .wp-block-post-content) .wp-block-table td { padding: 14px 18px; border: 0; text-align: left; vertical-align: top; }
+:is(.article-body, .wp-block-post-content) .wp-block-table thead th { background: var(--purple); color: var(--white); font-weight: 700; }
+:is(.article-body, .wp-block-post-content) .wp-block-table tbody tr:nth-child(even) > * { background: var(--lilac-light); }
+:is(.article-body, .wp-block-post-content) .wp-block-table tbody th { font-weight: 700; color: var(--purple); }
+:is(.article-body, .wp-block-post-content) .wp-block-table figcaption { margin-top: 10px; font-size: .875rem; text-align: left; color: var(--text-muted); }
+
+/* Врезка «Обратите внимание» */
+:is(.article-body, .wp-block-post-content) .is-style-callout {
+  position: relative;
+  margin-top: 1.6em;
+  padding: 24px 28px 24px 84px;
+  border-radius: var(--r-card);
+  background: var(--cream);
+}
+:is(.article-body, .wp-block-post-content) .is-style-callout::before {
+  content: "";
+  position: absolute;
+  left: 24px; top: 22px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23703090' d='M18 10h4v13h-4zM18 26h4v4h-4z'/%3E%3C/svg%3E") center / 100% no-repeat,
+    var(--gold);
+}
+:is(.article-body, .wp-block-post-content) .is-style-callout > * { margin: 0; }
+:is(.article-body, .wp-block-post-content) .is-style-callout > * + * { margin-top: 6px; }
+:is(.article-body, .wp-block-post-content) .is-style-callout strong { font-size: 1.0625rem; }
+
+/* Вывод */
+:is(.article-body, .wp-block-post-content) .is-style-summary { margin-top: 2.2em; padding: clamp(24px, 3.4vw, 40px); border-radius: var(--r-card); background: var(--lilac-light); }
+:is(.article-body, .wp-block-post-content) .is-style-summary > * { margin-block: 0; }
+:is(.article-body, .wp-block-post-content) .is-style-summary > * + * { margin-top: 1em; }
+:is(.article-body, .wp-block-post-content) .is-style-summary h2 { margin-top: 0; }
+:is(.article-body, .wp-block-post-content) .is-style-summary .is-style-arrow-link { margin-top: .6em; }
+
+/* FAQ и источники */
+:is(.article-body, .wp-block-post-content) .wp-block-details.is-style-faq + .wp-block-details.is-style-faq { margin-top: 10px; }
+:is(.article-body, .wp-block-post-content) .wp-block-details.is-style-faq { font-size: 1.0625rem; }
+:is(.article-body, .wp-block-post-content) .article-sources { padding: 0; list-style: none; font-size: .9375rem; color: var(--text-muted); }
+:is(.article-body, .wp-block-post-content) .article-sources li + li { margin-top: 6px; }
+
+/* ---------- Оглавление «В этой статье» ---------- */
+.article-nav__title { margin: 0; font-family: var(--font-heading); font-size: 1.0625rem; font-weight: 700; color: var(--purple); }
+.article-nav__list { margin: 0; padding: 0; list-style: none; counter-reset: toc; }
+.article-nav__list li { counter-increment: toc; }
+.article-nav__list a {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 6px;
+  padding: 7px 0;
+  color: var(--text-muted);
+  font-size: .9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color var(--dur) ease;
+}
+.article-nav__list a::before { content: counter(toc) "."; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--lilac-muted); }
+:is(.article-body, .wp-block-post-content) .article-nav__list a { font-weight: 500; text-decoration: none; }
+.article-nav__list a:hover, :is(.article-body, .wp-block-post-content) .article-nav__list a:hover { color: var(--purple); }
+.article-nav__list a[aria-current="true"] { color: var(--purple); font-weight: 700; }
+.article-nav__list a[aria-current="true"]::before { color: var(--purple); }
+
+/* В тексте (телефон и планшет): раскрывающийся блок */
+.article-nav--inline { margin-top: 1.6em; }
+.article-nav__box { border-radius: 24px; background: var(--white); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--purple) 16%, transparent); }
+.article-nav__box > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 16px 22px;
+  cursor: pointer;
+  list-style: none;
+}
+.article-nav__box > summary::-webkit-details-marker { display: none; }
+.article-nav__box > summary::after {
+  content: "";
+  flex: none;
+  width: 22px; height: 22px;
+  margin-left: auto;
+  background: var(--purple);
+  -webkit-mask: var(--i-chev) center / contain no-repeat;
+  mask: var(--i-chev) center / contain no-repeat;
+  transition: transform 260ms var(--ease-out);
+}
+.article-nav__box[open] > summary::after { transform: rotate(180deg); }
+.article-nav__count { font-family: var(--font-body); font-size: .8125rem; font-weight: 600; color: var(--text-muted); }
+.article-nav__box .article-nav__list { padding: 0 22px 16px; }
+.article-nav__box > summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 24px; }
+
+/* Справа (компьютер) */
+.article-nav--aside { padding: 24px; border-radius: 24px; background: var(--white); box-shadow: var(--shadow-card); }
+.article-nav--aside .article-nav__list { margin-top: 10px; max-height: calc(100vh - 480px); min-height: 120px; overflow-y: auto; overscroll-behavior: contain; }
+
+/* Призыв в правой колонке */
+.article-offer { position: relative; overflow: hidden; isolation: isolate; padding: 26px 24px 22px; border-radius: var(--r-card); background: var(--purple); color: var(--white); }
+.article-offer::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -26px; top: -30px;
+  width: 104px; aspect-ratio: 1;
+  background: var(--petal-gold) center / contain no-repeat;
+  transform: rotate(24deg);
+  opacity: .95;
+}
+.article-offer__title { max-width: 15ch; margin: 0; font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; line-height: 1.25; color: var(--white); }
+.article-offer__text { margin: 10px 0 18px; font-size: .9375rem; line-height: 1.5; color: color-mix(in srgb, var(--white) 88%, var(--purple)); }
+.article-offer .btn { min-height: 52px; padding-inline: 16px; font-size: .9375rem; white-space: nowrap; }
+.article-offer .btn:focus-visible, .article-offer__link:focus-visible { outline-color: var(--white); }
+.article-offer__link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; font-weight: 600; color: var(--white); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .45); text-underline-offset: 4px; }
+.article-offer__link:hover { text-decoration-color: currentColor; }
+
+/* ---------- Конец статьи: поделиться и автор ---------- */
+.article-end { margin-top: clamp(48px, 6vw, 72px); }
+.article-end__inner { display: grid; gap: 28px; max-width: 720px; padding-top: 32px; border-top: 1px solid color-mix(in srgb, var(--purple) 14%, transparent); }
+.article-share { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.article-share__title { margin: 0; font-weight: 700; color: var(--purple); }
+.article-share__list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.article-share__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px 8px 14px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--lilac-light);
+  color: var(--purple);
+  font: inherit;
+  font-size: .9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur) ease, transform var(--dur) var(--ease-out);
+}
+.article-share__btn:hover { background: var(--pink); transform: translateY(-1px); }
+.article-share__btn .icon { width: 20px; height: 20px; }
+.article-share__btn.is-copied { background: var(--gold); }
+
+.author-card { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 24px); padding: clamp(20px, 2.6vw, 28px); border-radius: var(--r-card); background: var(--cream); }
+.author-card__photo { flex: none; width: clamp(72px, 9vw, 88px); height: clamp(72px, 9vw, 88px); border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px var(--white); }
+.author-card__text > * { margin: 0; }
+.author-card__label { font-size: .8125rem; font-weight: 600; color: var(--text-muted); }
+.author-card__name { margin-top: 2px; font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--purple); }
+.author-card__job { margin-top: 2px; font-size: .9375rem; color: var(--text-soft); }
+.author-card__link > a { min-height: 36px; }
+
+/* ---------- Продолжить по теме ---------- */
+.article-related__title { margin: 0 0 clamp(24px, 3vw, 36px); font-family: var(--font-heading); font-size: var(--fs-h2); line-height: 1.15; color: var(--purple); }
+
+/* ---------- Прогресс чтения ---------- */
+.read-progress { position: fixed; inset: 0 0 auto; z-index: 1001; height: 4px; pointer-events: none; }
+.read-progress span { display: block; height: 100%; background: var(--gold); transform: scaleX(var(--progress, 0)); transform-origin: 0 50%; border-radius: 0 4px 4px 0; }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1099px) {
+  .article-layout { grid-template-columns: minmax(0, 720px); }
+  .article-aside .article-nav { display: none; }
+  .article-aside__sticky { position: static; }
+  .article-offer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 24px; max-width: 720px; padding: 28px; }
+  .article-offer__title { max-width: none; grid-column: 1; }
+  .article-offer__text { grid-column: 1; margin: 0; }
+  .article-offer .btn { grid-column: 2; grid-row: 1 / span 2; width: auto; padding-inline: 28px; }
+  .article-offer__link { grid-column: 2; justify-self: center; margin: 0; }
+}
+@media (min-width: 1100px) {
+  .article-nav--inline { display: none; }
+}
+@media (max-width: 959px) {
+  .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .blog-cta { grid-template-columns: minmax(0, 1fr); }
+  .blog-cta .wp-block-buttons { grid-column: 1; grid-row: auto; margin-top: 12px; }
+  .post-grid--two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  .post-grid { grid-template-columns: minmax(0, 1fr); }
+  .blog-hero::after { display: none; }
+  .blog-hero__title { max-width: none; }
+  .article-cover__img { aspect-ratio: 4 / 3; border-radius: 24px; }
+  .article-meta { gap: 14px; }
+  .article-meta__facts { gap: 8px 14px; }
+  .article-meta__facts li + li:not(.article-meta__rubric)::before { display: none; }
+  .article-meta__rubric { white-space: nowrap; }
+  :is(.article-body, .wp-block-post-content) { font-size: 1.0625rem; line-height: 1.68; }
+  :is(.article-body, .wp-block-post-content) ol.is-style-steps > li { padding-left: 68px; padding-right: 16px; }
+  :is(.article-body, .wp-block-post-content) ol.is-style-steps > li::before { left: 12px; width: 40px; height: 40px; margin-top: -20px; }
+  :is(.article-body, .wp-block-post-content) .is-style-callout { padding: 72px 20px 22px; }
+  :is(.article-body, .wp-block-post-content) .is-style-callout::before { left: 20px; top: 20px; }
+  :is(.article-body, .wp-block-post-content) .wp-block-quote { padding: 72px 22px 22px; }
+  :is(.article-body, .wp-block-post-content) .wp-block-quote::before { left: 22px; top: 22px; }
+  .article-offer { grid-template-columns: minmax(0, 1fr); padding: 24px 22px; }
+  .article-offer .btn, .article-offer__link { grid-column: 1; grid-row: auto; justify-self: stretch; }
+  .article-offer .btn { width: 100%; margin-top: 14px; }
+  .article-offer__link { justify-self: start; }
+  .post-card--row { grid-template-columns: minmax(0, 1fr); }
+  .post-card--row .post-card__media { min-height: 0; aspect-ratio: 16 / 9; }
+  .post-card--row .post-card__media img { position: static; }
+  .article-share__title { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-card, .post-card__media img, .post-card__cta .icon, .article-share__btn { transition: none; }
+  .post-card:hover, .post-card:hover .post-card__media img { transform: none; }
+  .read-progress { display: none; }
+}
+
+/* ---------- Редактор записей: колонка текста как на сайте ---------- */
+.editor-styles-wrapper.post-type-post .wp-block-post-content,
+.editor-styles-wrapper.post-type-post .editor-visual-editor__post-title-wrapper { max-width: 768px; margin-inline: auto; padding-inline: 24px; }
+.editor-styles-wrapper.post-type-post .wp-block-post-content { padding-bottom: 120px; }
+
+/* Общее появление при прокрутке (main.js) ставит data-reveal на всю сетку: высокая сетка на телефоне
+   становилась видимой слишком поздно, и первая карточка оставалась прозрачной. Карточки блога видны сразу. */
+.js .post-grid[data-reveal] { opacity: 1; transform: none; }

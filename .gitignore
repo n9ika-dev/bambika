@@ -1,0 +1,61 @@
+# На дев через git едет свой код: тема wp-content/themes/bambika, свои плагины и медиатека wp-content/uploads.
+# Ядро WordPress на сервере уже стоит. Локальный wp-config.php туда не попадает:
+# у каждого окружения свои база, соли и домен.
+
+# --- Ядро WordPress ---
+/wp-admin/
+/wp-includes/
+/index.php
+/license.txt
+/readme.html
+/router.php
+/xmlrpc.php
+/wp-*.php
+/wp-config.php
+/wp-config-*.php
+
+# --- Кеш, обновления, переводы (их ставит сам WordPress) ---
+# Медиатека wp-content/uploads/ коммитится вместе с темой.
+/wp-content/cache/
+/wp-content/upgrade/
+/wp-content/upgrade-temp-backup/
+/wp-content/backup*/
+/wp-content/blogs.dir/
+/wp-content/languages/
+/wp-content/advanced-cache.php
+/wp-content/wp-cache-config.php
+/wp-content/object-cache.php
+/wp-content/debug.log
+
+# --- Стоковые плагины. Свои плагины в wp-content/plugins/ коммитятся ---
+/wp-content/plugins/akismet/
+/wp-content/plugins/hello.php
+
+# --- Duplicator: дампы базы, ключи установщика, архивы ---
+/dup-installer/
+/dup-installer-bootlog*
+/installer.php
+/installer-backup.php
+/*_installer.php
+/*.daf
+/*.sql
+/*.zip
+/wp-content/plugins/duplicator/
+/wp-content/backups-dup-*/
+/wp-content/backups-dup-lite/
+/wp-snapshots/
+/wp-content/ai1wm-backups/
+/wp-content/updraft/
+
+# --- Логи, окружение, сборка, редакторы ---
+*.log
+.env
+.env.*
+node_modules/
+vendor/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/
+.cursor/

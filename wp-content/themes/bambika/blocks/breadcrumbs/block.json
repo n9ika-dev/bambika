@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bambika/breadcrumbs",
+  "title": "Хлебные крошки",
+  "category": "theme",
+  "icon": "arrow-right-alt2",
+  "description": "Путь к текущей странице: Главная → раздел → страница. Строится по родительским страницам автоматически.",
+  "keywords": ["крошки", "навигация", "breadcrumbs"],
+  "textdomain": "bambika",
+  "usesContext": ["postId"],
+  "supports": {
+    "html": false,
+    "multiple": false,
+    "reusable": false
+  },
+  "editorScript": "file:./editor.js",
+  "render": "file:./render.php"
+}

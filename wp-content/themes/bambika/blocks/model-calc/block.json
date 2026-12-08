@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bambika/model-calc",
+  "title": "Калькулятор модели",
+  "category": "theme",
+  "icon": "calculator",
+  "description": "Вводные модели сада: вместимость, оплаченные места, средняя оплата, ежемесячные выплаты → поступления, выплаты и денежный поток. Считает только значения, введенные посетителем.",
+  "keywords": ["калькулятор", "окупаемость", "инвестиции"],
+  "textdomain": "bambika",
+  "attributes": {
+    "resultTitle": { "type": "string", "default": "Предварительный результат" }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "multiple": false
+  },
+  "editorScript": "file:./editor.js",
+  "render": "file:./render.php"
+}
